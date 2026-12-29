@@ -16,7 +16,7 @@
 
 ## 环境要求
 
-- Python 3.8+
+- Python 3.8.1+
 - Redis 5.0+ (可选，用于L2分布式缓存)
 
 ## 安装
@@ -50,6 +50,16 @@ cd multilevel_cache
 
 # 安装开发依赖
 pip install -e ".[dev]"
+```
+
+### 方式四：使用 uv 自动安装（推荐，源码开发）
+
+```bash
+# 按 uv.lock 自动创建 .venv 并安装运行时与 dev 依赖
+uv sync --extra dev
+
+# 运行测试
+uv run pytest src/multilevel_cache/tests/ -v
 ```
 
 ## 快速开始
@@ -364,13 +374,15 @@ print(prometheus_metrics)
 
 ```bash
 # 安装开发依赖
-pip install -e ".[dev]"
+uv sync --extra dev
+# 或使用 pip:
+# pip install -e ".[dev]"
 
 # 运行测试
-pytest src/multilevel_cache/tests/ -v
+uv run pytest src/multilevel_cache/tests/ -v
 
 # 运行测试并生成覆盖率报告
-pytest src/multilevel_cache/tests/ -v --cov=multilevel_cache --cov-report=html
+uv run pytest src/multilevel_cache/tests/ -v --cov=multilevel_cache --cov-report=html
 ```
 
 ## 常见问题

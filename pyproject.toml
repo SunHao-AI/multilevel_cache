@@ -8,7 +8,7 @@ version = "1.2.1"
 description = "一个可复用的多级缓存Python模块，支持L1内存缓存、L2 Redis缓存和L3数据库回源"
 readme = "README.md"
 license = {text = "MIT"}
-requires-python = ">=3.8"
+requires-python = ">=3.8.1"
 authors = [
     {name = "SunHao", email = "2865467769@qq.com"}
 ]
